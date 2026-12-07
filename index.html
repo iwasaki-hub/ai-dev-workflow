@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Dev Workflow | サンプル</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, sans-serif; background: #f1f5f9; color: #172033; line-height: 1.7; }
+    main { max-width: 720px; margin: 3rem auto; padding: 0 1.25rem; }
+    section { background: white; border: 1px solid #cbd5e1; border-radius: 16px; padding: clamp(1.25rem, 5vw, 2.5rem); }
+    h1 { line-height: 1.2; font-size: clamp(2rem, 6vw, 3rem); margin: 0.5rem 0 1rem; }
+    .eyebrow { color: #14532d; font-weight: 700; }
+    a { color: #1d4ed8; text-underline-offset: 0.2em; }
+    a:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 4px; }
+    li { margin-block: 0.4rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <section aria-labelledby="title">
+      <p class="eyebrow">WORKFLOW SAMPLE</p>
+      <h1 id="title">AI Dev Workflow</h1>
+      <p>仕組みは本格的に、運用はシンプルに。</p>
+      <h2>開発サイクル</h2>
+      <ol>
+        <li>ChatGPT：設計・実装指示</li>
+        <li>人間：Codexへの指示の受け渡し</li>
+        <li>Codex：実装・検証・PR作成</li>
+        <li>GitHub Actions：品質検査</li>
+        <li>ChatGPT：レビュー・条件付きマージ（重要変更は人間が承認）</li>
+        <li>Vercel等：公開・次の改善へ</li>
+      </ol>
+      <p>このページは開発フローを検証するためのサンプルです。</p>
+      <a href="https://github.com/iwasaki-hub/ai-dev-workflow">開発ルールを読む（GitHub）</a>
+    </section>
+  </main>
+</body>
+</html>
