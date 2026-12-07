@@ -8,6 +8,8 @@ ChatGPT と Codex を活用した個人開発の標準ワークフロー（初�
 
 ## 開発サイクル
 
+![AI開発の継続サイクル（個人開発のベストプラクティス）](docs/images/ai-dev-cycle.png)
+
 ```mermaid
 flowchart TD
  A[人間：開発方針・要件] --> B[ChatGPT：設計・実装指示]
