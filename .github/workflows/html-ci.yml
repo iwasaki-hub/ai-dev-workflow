@@ -1,0 +1,69 @@
+name: HTML CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  html-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check sample HTML
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          source = Path("index.html").read_text(encoding="utf-8")
+
+          class Check(HTMLParser):
+              def __init__(self):
+                  super().__init__(convert_charrefs=True)
+                  self.tags = []
+                  self.ids = set()
+                  self.refs = []
+                  self.lang = None
+                  self.viewport = False
+                  self.charset = False
+                  self.doctype = False
+
+              def handle_decl(self, decl):
+                  if decl.lower() == "doctype html":
+                      self.doctype = True
+
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  self.tags.append(tag)
+                  if tag == "html":
+                      self.lang = a.get("lang")
+                  if tag == "meta":
+                      self.viewport |= a.get("name") == "viewport" and "width=device-width" in (a.get("content") or "")
+                      self.charset |= (a.get("charset") or "").lower() == "utf-8"
+                  if "id" in a:
+                      assert a["id"] and a["id"] not in self.ids, "Duplicate or empty ID"
+                      self.ids.add(a["id"])
+                  self.refs.extend((a.get("aria-labelledby") or "").split())
+                  if tag == "a":
+                      assert a.get("href"), "Link missing href"
+
+          p = Check()
+          p.feed(source)
+          p.close()
+          assert p.doctype, "Missing HTML doctype"
+          assert p.lang == "ja", "Missing Japanese language declaration"
+          assert p.viewport and p.charset, "Missing viewport or charset"
+          for tag in ("html", "head", "title", "body", "main", "h1"):
+              assert p.tags.count(tag) == 1, f"Expected exactly one {tag}"
+          assert set(p.refs) <= p.ids, "Unresolved aria-labelledby"
+          print("Sample HTML structural checks passed")
+          PY
