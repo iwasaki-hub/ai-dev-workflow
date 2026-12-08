@@ -4,6 +4,7 @@
 
 - [共通品質チェック](quality-checklist.md)：最低限の5項目、国際規格、運用方法、検証報告。
 - [ポートフォリオ](portfolio.md)：標準レイアウトと作品紹介の重点チェック。
+  - [店舗向けポートフォリオのデザイン依頼プロンプト](portfolio-v2.md)：ChatGPT Work・Skills向けの具体例。
 - [軽貨物配送会社のコーポレートサイト](light-cargo-corporate-site.md)：信頼感重視の構成と業務委託ドライバー募集の重点チェック。
 
 - [Webアプリケーション](web-application.md)：ログイン付きWebアプリの基本構成とToDoアプリの検討メモ。
